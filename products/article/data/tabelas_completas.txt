@@ -1,0 +1,255 @@
+
+====================================================================================================
+Tabela 1
+====================================================================================================
+
+Tabela 1. Ilhas da costa de Santa Catarina. Pontos amostrados, número de mergulhos
+realizados e data das amostragens.
+Ilhas Ponto(s) Amostrado(s) Número de Datas
+mergulhos
+Arq. das Graças Ilha da Paz 2 02/04/2008
+Arq. Tamboretes Entre ilhas 1 03/04/2008
+Costão Sul 1 03/04/2008
+Ilha das Galés Naufrágio da Lili 2 07/03/2008
+Saco do Brás 2 08/03/2008
+Ilha Deserta Ponta Norte 2 05/04/2008
+Ilha do Arvoredo Saco d’Água 2 19/04/2008
+Saco do Capim 2 02/04/2008
+1 19/04/2008
+Ilha do Campeche Porção Norte 2 22/01/2008
+Porção Sul 2 14/01/2008
+1 16/04/2008
+Ilhas Três Irmãs Irmã do Meio 1 17/04/2008
+Arq. Moleques do Sul Costão Sul 2 06/01/2008
+Parcel 2 08/01/2008
+1 17/04/2008
+Total de mergulhos 26
+11
+
+
+====================================================================================================
+Tabela 2
+====================================================================================================
+
+Tabela 2. Lista dos taxa encontrados nas ilhas costeiras de Santa Catarina. (Abreviaturas GRA, Arquipélago das Graças; TAM, Arquipélago de
+Tamboretes; GAL, Ilha das Galés; ARV, Ilha do Arvoredo; DES, Ilha Deserta; CAM, Ilha do Campeche; MSL, Arquipélago de Moleques do Sul;
+IRM, Ilhas Três Irmãs).
+Classificação Táxons GRA TAM GAL ARV DES CAM MSL IRM
+Filo PORIFERA
+Classe Demospongiae
+O. Hadromerida
+F. Clionaidae Cliona sp. x x x x
+F. Suberitidae Suberites aurantiacus (Duchassaing & Michelotti, 1864) x x
+F. Polymastiidae Polymastia janeirensis (Boury-Esnault, 1973) x x x x
+F. Trachycladidae Trachycladus sp. x x
+O. Halichondrida
+F. Axinellidae Dragmacidon reticulatum (Ridley & Dendy, 1886) x x x x x
+Axinella sp. x x x
+F. Dictyonellidae Scopalina ruetzleri (Wiedenmayer, 1977) x x
+O. Poecilosclerida
+SubO. Microcionina
+F. Microcionidae Arcanus sp. x
+SubO. Mycalina
+F. Mycalidae Mycale sp. x
+Mycale (Carmia) microsigmatosa Arndt, 1927 x x x
+F. Guitarridae Guitarra sepia Lerner, Hajdu, Custodio & van Soest, 2004 x x x x x
+SubO. Myxillina
+F. Coelosphaeridae Lissodendorix isodictialys (Carter 1882) x
+F. Tedaniidae Tedania ignis (Duchassaing & Michelotti, 1864) x
+O. Haplosclerida
+F. Chalinidae Haliclona mammillaris Mothes & Lerner, 1994 x x x x x x
+Haliclona sp. x x
+Classe Calcarea
+Subc. Calcaronea
+O. Leucosolenida
+14
+GRA TAM GAL ARV DES CAM MSL IRM
+F. Amphorisc idae Paraleucilla magna Klautau, Monteiro & B orojevic, 2004 x
+SubC. Calcinea
+O. Clathrinida
+F. Clathrinidae Clathrina aurea Solé-Clava, Klautau, Boury-Esnault, Borojevic & Thorpe, 1991 x x x
+Clathrina conifera Klautau & Borojevic, 2001 x x
+Filo CNIDARIA
+Classe HYDROZOA
+O. Capitata
+F. Pennariidae Pennaria sp. x x
+O. Filifera
+F. Bougainvilliidae Bimeria vestita Wright 1859 x
+Bougainvillia muscus (Van Beneden, 1844) x
+F. Eudendriidae Eudendrium sp. x x
+Eudendrium carneum Clarke, 1882 x
+Eudendriidae x
+O. Conica
+F.Aglaopheniidae Aglaophenia latecarinata Allman 1887 x x x x
+Macrorhynchia philippina Kirchenpauer 1872 x x x x
+Macrorhynchia sp. x x
+F. Campanulinidae Lafoeina amirantensis (Millard & Bouillon, 1973) x x x x x
+Lafoeina tenuis G. O. Sars, 1874 x x
+F. Haleciidae Halecium dyssymetrum (Billard, 1929) x x x x
+F. Halopterididae Antennella secundaria (Gmelin, 1791) x
+Halopteris buskii (Bale, 1884) x
+Halopteris polymorpha (Billard, 1913) x x
+F. Kirchenpaueriidae Pycnotheca mirabilis (Allman, 1883) x x x
+F. Lafoeidae Filellum serratum (Clarke, 1879) x x
+Filellum sp. x
+F. Plumulariidae Monostaechas quadridens (McCrady, 1859) x x x
+Monotheca margaretta Nutting, 1900 x x
+F. Sertulariidae Idiellana pristis Lamouroux, 1816 x
+Dynamena quadridentata (Ellis & Solander, 1786) x
+15
+GRA TAM GAL ARV DES CAM MSL IRM
+Dynamena disticha (Bosc, 1802) x x x x
+Dynamena dalmasi (Versluys, 1899) x x
+Thuiaria desmoides (Torrey, 1902) x x
+Sertularella tenella (Alder, 1856) x x
+Sertularella rugosa (Linnaeus, 1758) x
+Diphasia digitalis (Busk, 1852) x
+Diphasia tropica Nutting, 1904 x
+Sertularia distans Lamouroux, 1816 x x
+Sertularia marginata (Kirchenpauer, 1864) x
+Sertularia loculosa Busk, 1852 x
+Sertularia turbinata (Lamouroux, 1816) x x
+F. Syntheciidae Hincksella cylindrica (Bale, 1888) x
+F. Halopterididae Halopteris diaphana (Heller, 1868) x
+O. Proboscoida
+F. Campanulariidae Campanularia hincksii Alder, 1856 x x
+Clytia cf. gracilis x x
+Obelia dichotoma (Linnaeus, 1758) x
+Classe ANTHOZOA
+SubC. Octocorallia
+O. Alcyonacea
+F. Clavulariidae Carijoa riisei (Duchassaing & Michelotti, 1860) x x x x x
+SubO. Holaxonia
+F. Paramuriceidae Heterogorgia uatunami Castro, 1990 x x
+F. Gorgoniidae Leptogorgia punicea (Milne-Edwards & Haime, 1857) x x x x x
+F. Ellisellidae Ellisella elongata (Pallas, 1766) x
+SubC. Hexacorallia
+O. Scleractinia
+SubO. Faviinae
+F. Rhizangiidae Astrangia rathbuni Vaughan, 1906 x x x x x
+SubO. Caryophylliina
+F. Caryophylliidae
+Phyllangia americana Milne Edwards & Haime, 1849 x x x x
+16
+GRA TAM GAL ARV DES CAM MSL IRM
+O. Zoanthidea
+F. Zoanthidae Palythoa caribeorum (Duchassaing & Michelotti, 1860) x x
+Protopalythoa variabilis (Duerden 1898) x
+F. Parazoanthidae Parazoanthus sp. x x x
+O. Actinaria
+F. Actiniidae Actinostella flosculifera (Lesueur, 1817) x x
+O. Corallimorpharia Corynactis sp x x x
+Filo BRYOZOA
+O. Ctenostomata
+Ctenostomata sp. x
+SubO. Alcyonidiina
+F. Alcyonidiidae Alcyonidium sp. x
+SubO. Vesiculariina
+F. Vesiculariidae Amathia sp. x
+Zoobotryon verticillatum (delle Chiaje, 1828) x
+O. Cheilostomata
+SubO. Inovicellina
+F. Aeteidae
+Aetea anguina (Linnaeus, 1758) x x
+SubO. Neocheilostomina
+F. Bugulidae Bugula neritina (Linnaeus, 1758) x
+Bugula dentata (Lamouroux, 1816) x x x
+F. Candidae Caberea sp. x x
+F. Lepraliellidae Celleporaria sp. x
+F. Schizoporellidae Schizoporella errata (Waters, 1878) x x x x
+O. Cyclostomata
+F. Crisuliporidae Crisulipora sp. x x
+Filo ENTOPROCTA
+Entoprocta sp. Nitsche, 1870 x
+Filo CHORDATA
+Classe ASCIDIACEA
+O. Phlebobranchia
+17
+GRA TAM GAL ARV DES CAM MSL IRM
+F. Perophorid ae Perophora regina Goodbody & Cole, 1987 x x
+F. Ascidiidae Ascidia tenue Monniot, 1983 x x
+O. Aplousobranchia
+F. Clavelinidae Clavelina oblonga Herdman, 1880 x x x x x
+F. Polycitoridae Cystodytes dellechiajei (Della Valle, 1877) x x x x
+Eudistoma clavatum Rocha & Bonnet x x x
+F. Euherdmaniidae Euherdmania vitrea Millar, 1961 x x x
+Aplidium accarense (Millar, 1953) x x
+F. Polyclinidae Aplidium sp. x
+F. Holozoidae Distaplia bermudensis Van Name, 1902 x
+F. Didemnidae Diplosoma listerianum (Milne-Edwards, 1841) x x x x
+Diplosoma sp. x
+Lissoclinum fragile (Van Name, 1902) x
+Lissoclinum perforatum (Giard, 1872) x x x x
+Didemnum ahu Monniot and Monniot, 1987 x
+Didemnum cf. calliginosum Monniot, 1984 x
+Didemnum cineracium (Sluiter, 1898) x
+Didemnum granulatum Tokioka, 1954 x x x x x x x x
+Didemnum ligulum Monniot, 1983 x x x x x x
+Didemnum rodriguesi Rocha & Monniot, 1993 x x x x x x x
+Didemnum vanderhorsti Van Name, 1924 x x x x x
+Didemnum sp1. x x
+Didemnum sp2. x
+Didemnum sp3. x
+Didemnum sp4. x
+Leptoclinides latus Monniot, 1983 x
+Leptoclinides sp. x x
+O. Stolidobranchia
+F. Styelidae Botrylloides nigrum (Herdman, 1886) x x x
+Botryllus tabori Rodrigues, 1962 x
+Symplegma rubra Monniot, 1972 x
+Symplegma sp. x
+18
+
+
+====================================================================================================
+Tabela 3
+====================================================================================================
+
+RESULTADOS E DISCUSSÃO
+Foram registrados 111 táxons pertencentes aos filos Porifera, Cnidaria, Bryozoa,
+Entoprocta e Chordata (Subfilo Tunicata, classe Ascidiacea), distribuídos em 54 famílias, dos
+quais 27 spp. necessitam de mais análises para a identificação em nível específico. Os grupos
+mais representativos foram o filo Cnidaria com 48 táxons (38 Hydrozoa e 11 Anthozoa),
+Ascidiaceae com 32 táxons, Porifera com 18, Bryozoa com 11 e por último Entoprocta com
+apenas uma espécie (Tabela 2). Representantes dos grupos podem ser visualizados nas
+figuras 2a (poríferos), 2b (cnidários) e 2c (ascídias e briozoário).
+Deste total, 57 táxons são novos registros para o Estado de Santa Catarina, que
+representam 53% do total de registros feitos no presente trabalho. Novos registros de
+espécies ocorreram em todos os filos.
+Dentre os grupos do zoobentos com maior número de novos registros estão a Classe
+Hydrozoa com 31 spp. e o filo Bryozoa com 10 espécies. Seis novos registros foram
+identificados no Filo Porifera , 5 na Classe Anthozoa e 5 na Classe Ascidiaceae. Das cinco
+espécies com ampliação de registro para o Atlântico Sul, quatro são os hidrozoários Lafoeina
+tenuis G. O. Sars, 1874, Antennella secundaria (Gmelin, 1791), Sertularella rugosa
+(Linnaeus, 1758) e Hincksella cylindrica (Bale, 1888), e uma é a ascídia Didemnum cf.
+calliginosum Monniot, 1984 (Tabela 3).
+A ocorrência dos gêneros de Porifera Trachycladus sp., Arcanus sp., Cliona sp., dos
+hidrozoários Macrorhynchia sp. e Filellum sp., do gênero da ordem Corallimorpharia
+Corynactis sp., dos briozoários Alcyonidium sp., Caberea sp., Celleporaria sp. e Crisulipora
+sp. são novos para a costa catarinense, ampliando seus limites de distribuição.
+13
+GRA TAM GAL ARV DES CAM MSL IRM
+Styela plicata (Lesueur, 1823) x
+F. Pyuridae Microcosmus exasperatus Heller, 1878 x
+Total 24 21 26 42 25 36 57 18
+O, ordem; SubO, subordem; F, família.
+Tabela 3. Lista de novas ocorrências da fauna bêntica das ilhas de Santa Catarina e distribuição prévia dos táxons ao longo da costa brasileira e
+Oceano Atlântico Sul Ocidental.
+Classificação Táxons Novos Registros Distribuição Prévia
+PORIFERA
+F. Trachycladidae Trachycladus sp. Brasil Caribe
+F. Clionaidae Cliona sp. Região Sul PE, BA, RJ, SP
+F. Microcionidae Arcanus sp. Região Sul PE, RJ, SP
+F. Coelosphaeridae Lissodendorix isodictialys (Carter 1882) Região Sul SP, PE
+F. Amphoriscidae Paraleucilla magna Klautau, Monteiro & Borojevic, 2004 Região Sul RJ, SP
+Clathrina conifera Klautau & Borojevic, 2001 Região Sul RJ
+HYDROZOA
+F. Bougainvilliidae Bimeria vestita Wright 1859 Região Sul BA, ES, SP
+Bougainvillia muscus (Van Beneden, 1844) SC RJ - PR
+F. Aglaopheniidae Macrorhynchia philippina Kirchenpauer 1872 Região Sul PE, BA, RJ, SP
+Macrorhynchia sp. Região Sul PE, BA, RJ, SP
+F. Campanulinidae Lafoeina amirantensis (Millard & Bouillon, 1973) Região Sul PE, RJ
+Lafoeina tenuis G. O. Sars, 1874 Atlântico Sul Oc. Sul da Florida, Bahamas
+F. Haleciidae Halecium dyssymetrum (Billard, 1929) Região Sul ES, SP
+19
+

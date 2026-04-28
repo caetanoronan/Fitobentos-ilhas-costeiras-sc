@@ -1,0 +1,19 @@
+ID,Regiao,Ilha,Ponto,Estrato,Latitude,Longitude,Temp_C,Secchi_m,Rugosidade
+MS_R,Sul,Moleques do Sul,Costao Sul (Mol1),Raso,-27.844953,-48.431956,23.3,9.5,2
+MS_F,Sul,Moleques do Sul,Costao Sul (Mol1),Fundo,-27.844953,-48.431956,23.3,9.5,2
+MP_R,Sul,Moleques do Sul,Parcel (Mol2),Raso,-27.846547,-48.433106,21.0,10.0,2
+MP_F,Sul,Moleques do Sul,Parcel (Mol2),Fundo,-27.846547,-48.433106,21.0,10.0,2
+CS_R,Sul,Campeche,Porcao Sul (Cam1),Raso,-27.699289,-48.467667,24.0,6.5,1
+CS_F,Sul,Campeche,Porcao Sul (Cam1),Fundo,-27.699289,-48.467667,24.0,6.5,2
+CN_R,Sul,Campeche,Porcao Norte (Cam2),Raso,-27.692383,-48.562611,23.6,7.5,2
+CN_F,Sul,Campeche,Porcao Norte (Cam2),Fundo,-27.692383,-48.562611,23.6,7.5,2
+AD_R,Norte,Arvoredo,Saco d'Agua (ArvN),Raso,-27.274814,-48.367281,22.4,6.0,2
+AD_F,Norte,Arvoredo,Saco d'Agua (ArvN),Fundo,-27.274814,-48.367281,22.4,6.0,2
+AC_R,Norte,Arvoredo,Saco do Capim (ArvO),Raso,-27.291761,-48.374025,23.7,5.0,3
+AC_F,Norte,Arvoredo,Saco do Capim (ArvO),Fundo,-27.291761,-48.374025,23.7,5.0,2
+DP_R,Norte,Deserta,Ponta Norte (Des),Raso,-27.266389,-48.328889,22.8,14.0,3
+DP_F,Norte,Deserta,Ponta Norte (Des),Fundo,-27.266389,-48.328889,22.8,14.0,3
+GL_R,Norte,Gales,Naufragio Lili (Gal1),Raso,-27.178408,-48.408811,20.4,11.5,2
+GL_F,Norte,Gales,Naufragio Lili (Gal1),Fundo,-27.178408,-48.408811,20.4,11.5,2
+GB_R,Norte,Gales,Saco do Bras (Gal2),Raso,-27.180233,-48.409814,27.1,5.5,3
+GB_F,Norte,Gales,Saco do Bras (Gal2),Fundo,-27.180233,-48.409814,27.1,5.5,2

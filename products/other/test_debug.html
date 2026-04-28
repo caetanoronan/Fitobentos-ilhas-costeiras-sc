@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug CSV Parser</title>
+    <style>
+        body { font-family: monospace; margin: 20px; background: #f0f0f0; }
+        .output { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .error { color: red; font-weight: bold; }
+        .success { color: green; font-weight: bold; }
+        pre { background: #f9f9f9; padding: 10px; border-left: 4px solid #0066cc; overflow-x: auto; }
+    </style>
+</head>
+<body>
+
+<div class="output">
+    <h2>🧪 Debug: CSV Parser Fitobentos</h2>
+    <div id="result"></div>
+</div>
+
+<script>
+async function debugParser() {
+    const result = document.getElementById('result');
+    
+    try {
+        // Carregar CSV
+        const resp = await fetch('data/fitobentos_integrado.csv');
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+        
+        const csvText = await resp.text();
+        result.innerHTML += `<p class="success">✅ CSV carregado (${csvText.length} bytes)</p>`;
+        
+        // Parse manual
+        const lines = csvText.trim().split('\n');
+        result.innerHTML += `<p>📊 Total de linhas: ${lines.length}</p>`;
+        result.innerHTML += `<p>📋 Headers: <code>${lines[0]}</code></p>`;
+        
+        // Parsing
+        const headers = lines[0].split(';').map(h => h.trim());
+        const data = [];
+        
+        for (let i = 1; i < lines.length; i++) {
+            const values = lines[i].split(';').map(v => v.trim());
+            const obj = {};
+            for (let j = 0; j < headers.length; j++) {
+                obj[headers[j]] = values[j] || '';
+            }
+            data.push(obj);
+        }
+        
+        result.innerHTML += `<p class="success">✅ Parsed ${data.length} registros</p>`;
+        
+        // Validar coordenadas
+        let validCoords = 0;
+        data.forEach(item => {
+            const lat = Number(item.Lat);
+            const lon = Number(item.Lon);
+            if (Number.isFinite(lat) && Number.isFinite(lon)) {
+                validCoords++;
+            }
+        });
+        
+        result.innerHTML += `<p class="success">✅ ${validCoords} registros com coordenadas válidas</p>`;
+        
+        // Mostra amostra
+        result.innerHTML += `<h3>📝 Amostra de dados parseados:</h3>`;
+        result.innerHTML += `<pre>${JSON.stringify(data.slice(0, 3), null, 2)}</pre>`;
+        
+        // Teste construirStations
+        function construirStations(dados) {
+            const out = {};
+            for (const item of dados) {
+                const code = (item.ID || '').toUpperCase();
+                if (!code) continue;
+                
+                const lat = Number(item.Lat);
+                const lng = Number(item.Lon);
+                if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+                
+                out[code] = {
+                    nome: item.Ponto || code,
+                    descricao_local: item.Ilha || '',
+                    setor: item.Regiao || '',
+                    estrato: item.Estrato || '',
+                    lat,
+                    lng,
+                    temp: Number(item.Temp_C) || 0,
+                    secchi: Number(item.Secchi_m) || 0,
+                    rugosidade: Number(item.Rugosidade) || 0
+                };
+            }
+            return out;
+        }
+        
+        const STATIONS = construirStations(data);
+        result.innerHTML += `<p class="success">✅ ${Object.keys(STATIONS).length} estações construídas</p>`;
+        result.innerHTML += `<pre>Estações: ${Object.keys(STATIONS).join(', ')}</pre>`;
+        
+    } catch (err) {
+        result.innerHTML += `<p class="error">❌ ERRO: ${err.message}</p>`;
+        result.innerHTML += `<pre>${err.stack}</pre>`;
+    }
+}
+
+window.addEventListener('DOMContentLoaded', debugParser);
+</script>
+
+</body>
+</html>

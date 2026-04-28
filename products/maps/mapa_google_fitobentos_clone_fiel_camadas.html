@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa de Distribuição de Fitobentos Ilhas Costeiras de SC - Estações de Estudo</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #f5f5f5;
+            --text-color: #1a1a1a;
+            --border-color: #d0d0d0;
+            --card-bg: #ffffff;
+            --accent-color: #0066cc;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #e9ecef;
+            --border-color: #495057;
+            --card-bg: #2d3748;
+            --accent-color: #4dabf7;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 440px;
+            height: 100vh;
+            gap: 0;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .map-panel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-title {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1200;
+            background: rgba(255, 255, 255, 0.92);
+            color: #1a1a1a;
+            border: 1px solid #d0d0d0;
+            border-radius: 10px;
+            padding: 12px 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            max-width: 620px;
+            width: min(92%, 620px);
+            text-align: center;
+        }
+
+        .map-title h1 {
+            font-size: 22px;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .map-title p {
+            font-size: 13px;
+            margin: 4px 0 0;
+            color: #5f6368;
+        }
+
+        .compass-rose {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 1200;
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #d0d0d0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .compass-rose svg {
+            width: 74px;
+            height: 74px;
+        }
+
+        .dark-mode .map-title,
+        .dark-mode .compass-rose {
+            background: rgba(36, 40, 48, 0.92);
+            border-color: #495057;
+            color: #e9ecef;
+        }
+
+        .dark-mode .map-title p {
+            color: #adb5bd;
+        }
+
+        .map-legend {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            z-index: 1200;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            padding: 10px 12px;
+            font-size: 11px;
+            min-width: 140px;
+        }
+
+        .map-legend .legend-title {
+            margin: 0 0 8px;
+            font-size: 12px;
+            color: #1f2937;
+            font-weight: 700;
+        }
+
+        .map-legend .legend-item {
+            margin: 5px 0;
+        }
+
+        .map-footer-meta {
+            position: absolute;
+            left: 50%;
+            bottom: 10px;
+            transform: translateX(-50%);
+            z-index: 1200;
+            background: #ffffff;
+            border: 1px solid #bfbfbf;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            padding: 8px 12px;
+            font-size: 11px;
+            line-height: 1.35;
+            max-width: min(90vw, 620px);
+            color: #111;
+        }
+
+        .map-footer-meta strong {
+            color: #1f2937;
+        }
+
+        .dark-mode .map-legend {
+            background: rgba(36, 40, 48, 0.92);
+            border-color: #495057;
+            color: #e9ecef;
+        }
+
+        .dark-mode .map-legend .legend-title {
+            color: #e9ecef;
+        }
+
+        .dark-mode .map-footer-meta {
+            background: rgba(36, 40, 48, 0.92);
+            border-color: #495057;
+            color: #e9ecef;
+        }
+
+        .dark-mode .map-footer-meta strong {
+            color: #e9ecef;
+        }
+
+        .leaflet-control-container {
+            z-index: 10;
+        }
+
+        .leaflet-top.leaflet-left .leaflet-control-layers {
+            margin-top: 56px;
+        }
+
+        .leaflet-control-layers-expanded {
+            min-width: 210px;
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #d0d0d0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .leaflet-control-layers-base label,
+        .leaflet-control-layers-overlays label {
+            margin: 4px 0;
+        }
+
+        .dark-mode .leaflet-control-layers-expanded {
+            background: rgba(36, 40, 48, 0.94);
+            border-color: #495057;
+            color: #e9ecef;
+        }
+
+        .sidebar {
+            background: var(--card-bg);
+            border-left: 2px solid var(--border-color);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 12px var(--shadow);
+            z-index: 100;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 2px solid var(--border-color);
+            background: linear-gradient(135deg, var(--accent-color), rgba(0, 102, 204, 0.7));
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar-header h2 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .stats-container {
+            padding: 15px;
+            background: rgba(0, 102, 204, 0.05);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stat-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .stat-item {
+            padding: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 18px;
+        }
+
+        .station-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .station-item {
+            padding: 14px;
+            margin: 8px 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .station-item:hover {
+            background: rgba(0, 102, 204, 0.05);
+            border-left-color: #ff6400;
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        .station-item.selected {
+            background: rgba(0, 102, 204, 0.15);
+            border-left-color: #ff6400;
+            border: 2px solid var(--accent-color);
+        }
+
+        .station-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 5px;
+            color: var(--accent-color);
+        }
+
+        .station-code {
+            font-size: 13px;
+            color: #666;
+            opacity: 0.8;
+        }
+
+        .dark-mode .station-code {
+            color: #aaa;
+        }
+
+        .station-riqueza {
+            font-size: 14px;
+            font-weight: 700;
+            color: #00aa00;
+            margin-top: 5px;
+        }
+
+        .legend {
+            padding: 15px;
+            background: rgba(0, 102, 204, 0.05);
+            border-top: 1px solid var(--border-color);
+            font-size: 11px;
+        }
+
+        .legend-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 6px 0;
+        }
+
+        .legend-circle {
+            border-radius: 50%;
+            background: #0066cc;
+            border: 2px solid #003d7a;
+            flex-shrink: 0;
+        }
+
+        .controls {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+
+        .footer-meta {
+            padding: 12px 15px 18px;
+            border-top: 1px solid var(--border-color);
+            background: rgba(0, 102, 204, 0.04);
+            font-size: 11px;
+            line-height: 1.45;
+        }
+
+        .footer-meta h4 {
+            font-size: 12px;
+            color: var(--accent-color);
+            margin: 0 0 6px;
+        }
+
+        .footer-meta p {
+            margin: 0 0 8px;
+        }
+
+        .footer-meta ul {
+            margin: 0;
+            padding-left: 16px;
+        }
+
+        .footer-meta li {
+            margin: 3px 0;
+        }
+
+        .scale-ratio {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 11px;
+            color: #1f2937;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            line-height: 1.25;
+        }
+
+        .scale-ratio strong {
+            font-size: 12px;
+        }
+
+        .dark-mode .scale-ratio {
+            background: rgba(36, 40, 48, 0.92);
+            border-color: #495057;
+            color: #e9ecef;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #004fa3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .popup-content {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .popup-title {
+            font-weight: 700;
+            color: #0066cc;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .popup-content p {
+            margin: 3px 0;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .map-title {
+                max-width: 92%;
+                padding: 10px 12px;
+            }
+
+            .map-title h1 {
+                font-size: 18px;
+            }
+
+            .map-title p {
+                font-size: 12px;
+            }
+
+            .sidebar {
+                position: absolute;
+                right: 0;
+                top: 0;
+                width: 340px;
+                height: 100vh;
+                z-index: 1000;
+                border-left: none;
+                box-shadow: -4px 0 12px var(--shadow);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="map-panel">
+        <div class="map-title">
+            <h1>Fitobentos Ilhas Costeiras de SC</h1>
+            <p>Estações de coleta de fitobentos</p>
+        </div>
+
+        <div class="compass-rose" aria-label="Rosa dos ventos">
+            <svg viewBox="0 0 100 100" role="img" aria-hidden="true">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="#6c757d" stroke-width="2" />
+                <polygon points="50,7 56,44 50,38 44,44" fill="#d62828" />
+                <polygon points="50,93 56,56 50,62 44,56" fill="#6c757d" />
+                <polygon points="7,50 44,56 38,50 44,44" fill="#6c757d" />
+                <polygon points="93,50 56,56 62,50 56,44" fill="#6c757d" />
+                <circle cx="50" cy="50" r="4" fill="#343a40" />
+                <text x="50" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#d62828">N</text>
+                <text x="50" y="96" text-anchor="middle" font-size="10" fill="#343a40">S</text>
+                <text x="10" y="54" text-anchor="middle" font-size="10" fill="#343a40">W</text>
+                <text x="90" y="54" text-anchor="middle" font-size="10" fill="#343a40">E</text>
+            </svg>
+        </div>
+
+        <div class="map-legend" style="right:12px; left:auto;">
+            <div class="legend-title">Legenda</div>
+            <div class="legend-item">🔵 Norte</div>
+            <div class="legend-item">🟢 Sul</div>
+            <div class="legend-item">Tamanho do círculo: rugosidade</div>
+            <div class="legend-item">Contorno tracejado: Fundo</div>
+            <div class="legend-item">🟠 Levantamento Qualitativo</div>
+        </div>
+
+        <div class="map-footer-meta">
+            <strong>Dados:</strong> Fitobentos das ilhas costeiras de SC. Integração ambiental e espacial.
+            <div style="font-size:11px; margin-top:6px;">Autor: Ronan Armando Caetano | Referências: Bouzon, Janayna Lehmkuhl (2011) | Base cartográfica: OpenStreetMap Contributors | Visualização web</div>
+        </div>
+
+        <div id="map"></div>
+    </div>
+    
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>🗺️ Fitobentos Ilhas SC - Estações de Coleta</h2>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalStations">0</div>
+                    <div style="font-size: 10px;">Estações</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="totalRaso">0</div>
+                    <div style="font-size: 10px;">Raso</div>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalFundo">0</div>
+                    <div style="font-size: 10px;">Fundo</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="avgTemp">0</div>
+                    <div style="font-size: 10px;">Temp. Média</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="station-list" id="stationList"></div>
+
+        <div class="controls">
+            <button class="btn" onclick="resetView()">🔄 Resetar</button>
+            <button class="btn" onclick="toggleDarkMode()">🌙 Escuro</button>
+            <button class="btn" onclick="goToPortal()">← Voltar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+<script>
+let map;
+let markers = [];
+let circles = [];
+let selectedStation = null;
+let ratioScaleEl = null;
+window.STATIONS = {};
+let baseLayerOpenStreetMap = null;
+let baseLayerSatelite = null;
+
+function normalizeKey(value) {
+    return String(value || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase()
+        .replace(/[^A-Z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+}
+
+// Coordenadas centrais da Ilha de Santa Catarina
+const ISLAND_CENTER = [-27.4667, -48.4333];
+// Ajustado: permitir zoom mais distante e mais próximo para visualizar todas as estações
+const MIN_ZOOM = 5;
+const MAX_ZOOM = 19;
+// Limites geográficos ampliados levemente para evitar corte das estações ao dar zoom out
+const ISLAND_BOUNDS = [
+    [-28.30, -49.20],
+    [-26.80, -47.40]
+];
+
+function classificarSetor(regiao) {
+    return regiao || 'Desconhecido';
+}
+
+function classificarEnergia(riqueza) {
+    if (riqueza >= 50) return 'alta';
+    if (riqueza >= 30) return 'média';
+    return 'baixa';
+}
+
+function parseCSV(csvText) {
+    const lines = csvText.trim().split(/\r?\n/).filter(line => line.trim());
+    if (lines.length < 2) return [];
+    
+    const headers = lines[0].split(';').map(h => h.trim());
+    const data = [];
+    
+    for (let i = 1; i < lines.length; i++) {
+        const values = lines[i].split(';').map(v => v.trim());
+        const obj = {};
+        for (let j = 0; j < headers.length; j++) {
+            obj[headers[j]] = values[j] || '';
+        }
+        data.push(obj);
+    }
+    return data;
+}
+
+function construirStations(dados) {
+    const out = {};
+
+    for (const item of dados) {
+        const code = (item.ID || '').toUpperCase();
+        if (!code) continue;
+        
+        const lat = Number(item.Lat);
+        const lng = Number(item.Lon);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+        
+        const riqueza = 0; // Não há riqueza no CSV, será atualizado conforme necessário
+        
+        out[code] = {
+            nome: item.Ponto || code,
+            descricao_local: item.Ilha || '',
+            setor: classificarSetor(item.Regiao || ''),
+            estrato: item.Estrato || '',
+            lat,
+            lng,
+            energia: classificarEnergia(riqueza),
+            especies: riqueza,
+            temp: Number(item.Temp_C) || 0,
+            secchi: Number(item.Secchi_m) || 0,
+            rugosidade: Number(item.Rugosidade) || 0
+        };
+    }
+
+    return out;
+}
+
+function adicionarControleCamadas() {
+    const baseMaps = {
+        'OpenStreetMap': baseLayerOpenStreetMap,
+        'Satelite': baseLayerSatelite
+    };
+
+    L.control.layers(baseMaps, {}, {
+        position: 'topleft',
+        collapsed: true
+    }).addTo(map);
+}
+
+// Inicializar mapa
+function initMap() {
+    console.log('🚀 Inicializando Leaflet Map...');
+    
+    map = L.map('map', {
+        minZoom: MIN_ZOOM,
+        maxZoom: MAX_ZOOM,
+        maxBounds: ISLAND_BOUNDS,
+        // Menor viscosidade para permitir fácil navegação ao dar zoom out
+        maxBoundsViscosity: 0.2
+    }).setView(ISLAND_CENTER, 11);
+    
+    // Camadas base
+    baseLayerOpenStreetMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap contributors'
+    });
+
+    baseLayerSatelite = L.tileLayer(
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        {
+            maxZoom: 19,
+            attribution: 'Tiles © Esri'
+        }
+    );
+
+    baseLayerOpenStreetMap.addTo(map);
+
+    // Escala grafica (barra em m/km)
+    L.control.scale({
+        position: 'bottomleft',
+        metric: true,
+        imperial: false,
+        maxWidth: 140
+    }).addTo(map);
+
+    // Escala numerica aproximada (1:N)
+    const RatioScaleControl = L.Control.extend({
+        options: { position: 'bottomleft' },
+        onAdd: function () {
+            ratioScaleEl = L.DomUtil.create('div', 'scale-ratio');
+            ratioScaleEl.innerHTML = '<strong>Escala numérica</strong><br>1 : -';
+            return ratioScaleEl;
+        }
+    });
+    map.addControl(new RatioScaleControl());
+
+    console.log('✅ Mapa inicializado com sucesso!');
+    
+    // Popular estações e atualizar UI (chamado após carregarDadosIntegrados)
+    Object.entries(window.STATIONS).forEach(([code, station]) => {
+        addMarker(code, station);
+    });
+    // Marcadores qualitativos adicionais (Levantamento Qualitativo)
+    const QUAL_LOCATIONS = [
+        { nome: "Arquipélago das Graças (Ilha da Paz)", lat: -26.1667, lng: -48.4833 },
+        { nome: "Arquipélago Tamboretes (Costão Sul)", lat: -26.3667, lng: -48.5167 },
+        { nome: "Ilhas Três Irmãs (Irmã do Meio)", lat: -27.8333, lng: -48.5167 }
+    ];
+    QUAL_LOCATIONS.forEach(loc => {
+        const m = L.circleMarker([loc.lat, loc.lng], {
+            radius: 7,
+            color: '#f97316',
+            fillColor: '#f97316',
+            fillOpacity: 0.9,
+            weight: 2
+        }).addTo(map);
+        m.bindPopup(`<strong>${loc.nome}</strong><br/>Coordenadas (Levantamento Qualitativo)<br/>Lat: ${loc.lat.toFixed(6)}<br/>Lng: ${loc.lng.toFixed(6)}`);
+    });
+    adicionarControleCamadas();
+    updateStatistics();
+    populateStationList();
+    updateScaleRatio();
+    map.on('zoomend moveend', updateScaleRatio);
+    console.log(`🎨 ${Object.keys(window.STATIONS).length} marcadores renderizados no mapa`);
+}
+
+function updateScaleRatio() {
+    if (!map || !ratioScaleEl) return;
+
+    const lat = map.getCenter().lat;
+    const zoom = map.getZoom();
+    const metersPerPixel = 156543.03392 * Math.cos((lat * Math.PI) / 180) / Math.pow(2, zoom);
+    const screenPixelMeters = 0.000264583;
+    const denominator = Math.max(1, Math.round(metersPerPixel / screenPixelMeters));
+
+    ratioScaleEl.innerHTML = `<strong>Escala numérica</strong><br>1 : ${denominator.toLocaleString('pt-BR')}`;
+}
+
+// Obter cor baseada na região/setor
+function regionColor(regiao) {
+    return String(regiao || '').toLowerCase().startsWith('norte') ? '#2563eb' : '#16a34a';
+}
+
+// Adicionar marcador no mapa
+function addMarker(code, station) {
+    const color = regionColor(station.regiao || station.setor || station.setor);
+    const radius = 60 + (Number(station.rugosidade) || 0) * 20;
+    const dash = String((station.estrato || '')).toLowerCase() === 'fundo' ? '4 3' : null;
+    
+    const circle = L.circle([station.lat, station.lng], {
+        color: color,
+        fillColor: color,
+        fillOpacity: 0.12,
+        weight: 2,
+        radius: radius
+    }).addTo(map);
+
+    const marker = L.circleMarker([station.lat, station.lng], {
+        radius: 6 + (Number(station.rugosidade) || 0),
+        fillColor: color,
+        color: '#333',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.9,
+        dashArray: dash
+    }).addTo(map);
+
+    const popupContent = `
+        <div class="popup-content">
+            <div class="popup-title">📍 ${station.ponto || station.nome || ''}</div>
+            <p><strong>Código:</strong> ${code}</p>
+            <p><strong>Local:</strong> ${station.ilha || station.descricao_local || ''}</p>
+            <p><strong>Setor:</strong> ${station.regiao || station.setor || ''}</p>
+            <p><strong>Estrato:</strong> ${station.estrato || ''}</p>
+            <p><strong>Temperatura:</strong> ${station.temp || ''} °C</p>
+            <p><strong>Profundidade Secchi:</strong> ${station.secchi || ''} m</p>
+            <p><strong>Rugosidade:</strong> ${station.rugosidade || ''}</p>
+        </div>
+    `;
+
+    marker.bindPopup(popupContent);
+    
+    marker.on('click', function() {
+        selectStation(code);
+    });
+
+    circle.on('click', function() {
+        marker.openPopup();
+        selectStation(code);
+    });
+
+    markers.push(marker);
+    circles.push(circle);
+}
+
+// Selecionar estação
+function selectStation(code) {
+    selectedStation = code;
+    document.querySelectorAll('.station-item').forEach(el => {
+        el.classList.remove('selected');
+    });
+    const selected = document.querySelector(`[data-station="${code}"]`);
+    if (selected) {
+        selected.classList.add('selected');
+        selected.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+}
+
+// Popular lista de estações
+function populateStationList() {
+    const list = document.getElementById('stationList');
+    const sortedStations = Object.entries(STATIONS)
+        .sort((a, b) => {
+            // Ordena por setor primeiro, depois por estrato
+            const setorOrder = { 'Sul': 0, 'Leste': 1, 'Norte': 2, 'Oeste': 3 };
+            const setorA = setorOrder[a[1].setor] || 99;
+            const setorB = setorOrder[b[1].setor] || 99;
+            if (setorA !== setorB) return setorA - setorB;
+            const estratoOrder = { 'Raso': 0, 'Fundo': 1 };
+            const estratoA = estratoOrder[a[1].estrato] || 99;
+            const estratoB = estratoOrder[b[1].estrato] || 99;
+            return estratoA - estratoB;
+        });
+
+    sortedStations.forEach(([code, station]) => {
+        const item = document.createElement('div');
+        item.className = 'station-item';
+        item.setAttribute('data-station', code);
+        item.innerHTML = `
+            <div class="station-name">${code}</div>
+            <div class="station-code">${station.setor} • ${station.estrato}</div>
+            <div class="station-riqueza">🌊 ${station.temp}°C | Secchi: ${station.secchi}m</div>
+        `;
+        item.addEventListener('click', () => {
+            selectStation(code);
+            map.setView([station.lat, station.lng], 13);
+        });
+        list.appendChild(item);
+    });
+}
+
+// Atualizar estatísticas
+function updateStatistics() {
+    const lista = Object.values(window.STATIONS);
+    if (!lista.length) return;
+    
+    const tempValues = lista.map(s => s.temp).filter(v => v > 0);
+    const avgTemp = tempValues.length > 0 
+        ? (tempValues.reduce((a, b) => a + b, 0) / tempValues.length).toFixed(1)
+        : 0;
+    
+    const rasoCount = lista.filter(s => s.estrato === 'Raso').length;
+    const fundoCount = lista.filter(s => s.estrato === 'Fundo').length;
+
+    document.getElementById('totalStations').textContent = lista.length;
+    document.getElementById('totalRaso').textContent = rasoCount;
+    document.getElementById('totalFundo').textContent = fundoCount;
+    document.getElementById('avgTemp').textContent = avgTemp + '°C';
+}
+
+// Resetar visualização
+function resetView() {
+    map.setView(ISLAND_CENTER, 11);
+    map.fitBounds(ISLAND_BOUNDS);
+    selectedStation = null;
+    document.querySelectorAll('.station-item').forEach(el => {
+        el.classList.remove('selected');
+    });
+}
+
+// Modo escuro
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+}
+
+// Voltar ao portal
+function goToPortal() {
+    location.href = 'index.html';
+}
+
+async function carregarDadosIntegrados() {
+    console.log('🔄 Carregando dados do CSV...');
+    const resp = await fetch('../../data/fitobentos_integrado.csv?t=' + Date.now(), {cache: 'no-store'});
+    console.log(`📥 Response status: ${resp.status}`);
+    const csvText = await resp.text();
+    const dados = parseCSV(csvText);
+    console.log(`✅ Dados parseados: ${dados.length} linhas`);
+    STATIONS = construirStations(Array.isArray(dados) ? dados : []);
+    console.log(`✅ STATIONS atualizado com ${Object.keys(STATIONS).length} estações`);
+}
+
+
+// Inicialização robusta
+(async () => {
+    console.log('🚀 Script iniciado (Mapa 2), readyState:', document.readyState);
+    
+    // Aguardar documento estar pronto
+    if (document.readyState === 'loading') {
+        await new Promise(resolve => {
+            document.addEventListener('DOMContentLoaded', resolve, { once: true });
+        });
+    }
+    
+    console.log('📖 Documento pronto, carregando dados...');
+    try {
+        await carregarDadosIntegrados();
+        console.log('✅ Dados carregados, STATIONS:', Object.keys(window.STATIONS).length, 'estações');
+    } catch (err) {
+        console.error('❌ Falha ao carregar dados:', err);
+        alert('Falha ao carregar dados do mapa');
+        return;
+    }
+    
+    console.log('🎯 Inicializando mapa...');
+    initMap();
+    console.log('✅ Mapa inicializado com', Object.keys(window.STATIONS).length, 'marcadores');
+})();
+</script>
+
+</body>
+</html>

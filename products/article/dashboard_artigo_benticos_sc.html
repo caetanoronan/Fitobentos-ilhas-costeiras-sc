@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard do Artigo - Comunidades Bênticas das Ilhas Costeiras de SC</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --bg: #081420;
+            --bg-alt: #0f2236;
+            --card: rgba(255, 255, 255, 0.96);
+            --ink: #102033;
+            --muted: #526273;
+            --line: #d8e0ea;
+            --primary: #0d6efd;
+            --teal: #1f8a70;
+            --gold: #c98b21;
+            --rose: #b23a48;
+            --violet: #6a4c93;
+            --shadow: 0 18px 50px rgba(4, 15, 30, 0.24);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top left, rgba(13, 110, 253, 0.26), transparent 34%),
+                radial-gradient(circle at 85% 8%, rgba(31, 138, 112, 0.22), transparent 28%),
+                radial-gradient(circle at 50% 100%, rgba(201, 139, 33, 0.15), transparent 26%),
+                linear-gradient(145deg, var(--bg) 0%, var(--bg-alt) 100%);
+        }
+
+        .shell {
+            max-width: 1520px;
+            margin: 0 auto;
+            padding: 24px 18px 30px;
+        }
+
+        .hero,
+        .panel,
+        .metric,
+        .table-card {
+            background: var(--card);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: var(--shadow);
+        }
+
+        .hero {
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.07), rgba(31, 138, 112, 0.06), rgba(201, 139, 33, 0.05));
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(340px, 1fr);
+            gap: 18px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(13, 110, 253, 0.1);
+            color: #0d4b8f;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 12px 0 10px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(30px, 3vw, 48px);
+            line-height: 1.05;
+            color: #07111f;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.75;
+            max-width: 68ch;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            border: 1px solid transparent;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary { background: #0d6efd; color: #fff; }
+        .btn-primary:hover { box-shadow: 0 12px 24px rgba(13, 110, 253, 0.25); }
+
+        .btn-soft { background: rgba(255, 255, 255, 0.8); color: var(--ink); border-color: var(--line); }
+        .btn-soft:hover { box-shadow: 0 10px 22px rgba(16, 32, 51, 0.09); }
+
+        .hero-aside {
+            border-radius: 20px;
+            padding: 18px;
+            background: linear-gradient(180deg, rgba(13, 110, 253, 0.08), rgba(31, 138, 112, 0.08));
+            border: 1px solid rgba(13, 110, 253, 0.16);
+        }
+
+        .hero-aside h2 {
+            margin: 0 0 8px;
+            font-size: 18px;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .badge {
+            padding: 7px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(16, 32, 51, 0.08);
+            font-size: 12px;
+            font-weight: 700;
+            color: #16324f;
+        }
+
+        .badge strong { color: var(--primary); }
+
+        .kpis {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: repeat(8, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .metric {
+            border-radius: 18px;
+            padding: 16px 14px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(180deg, var(--primary), var(--teal));
+        }
+
+        .metric .value {
+            display: block;
+            font-size: 30px;
+            font-weight: 900;
+            line-height: 1;
+            color: #0b2a48;
+        }
+
+        .metric .label {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .content {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .panel,
+        .table-card {
+            border-radius: 20px;
+            padding: 18px;
+        }
+
+        .panel h2,
+        .table-card h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .meta {
+            margin: 0 0 10px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .panel canvas {
+            width: 100% !important;
+            height: 290px !important;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .table-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .table-tools input {
+            flex: 1 1 260px;
+            min-width: 220px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            padding: 11px 12px;
+            font: inherit;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--ink);
+        }
+
+        .table-wrap {
+            max-height: 360px;
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        th, td {
+            padding: 10px 10px;
+            border-bottom: 1px solid #e6edf3;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: #f5f8fb;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #39536f;
+        }
+
+        .small-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .summary-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            background: rgba(13, 110, 253, 0.04);
+        }
+
+        .summary-item strong { display: block; }
+        .summary-item span { color: var(--muted); font-size: 12px; }
+
+        .footer {
+            margin-top: 14px;
+            color: rgba(232, 240, 248, 0.88);
+            font-size: 12px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 1400px) {
+            .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .hero-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 980px) {
+            .content,
+            .small-grid { grid-template-columns: 1fr; }
+            .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 640px) {
+            .shell { padding: 12px 10px 20px; }
+            .hero, .panel, .table-card { border-radius: 18px; }
+            .kpis { grid-template-columns: 1fr; }
+            .hero-actions { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="shell">
+    <section class="hero">
+        <div class="hero-grid">
+            <div>
+                <div class="eyebrow">Artigo • Ilhas costeiras de Santa Catarina</div>
+                <h1>Dashboard do artigo sobre comunidades bênticas</h1>
+                <p>
+                    Visualização analítica construída diretamente a partir das Tabelas 1, 2 e 3 do artigo.
+                    A leitura prioriza esforço amostral, composição taxonômica, novos registros e a distribuição
+                    das amostras ao longo das ilhas costeiras, sem misturar os dados do projeto de fitobentos.
+                </p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="index.html">← Voltar ao portal</a>
+                    <a class="btn btn-soft" href="#table1Section">Ir para Tabela 1</a>
+                    <a class="btn btn-soft" href="#sinteseSection">Ir para síntese</a>
+                </div>
+            </div>
+
+            <aside class="hero-aside">
+                <h2>Leitura rápida</h2>
+                <div class="summary-list">
+                    <div class="summary-item">
+                        <div><strong>Tabela 1</strong><span>Esforço amostral e pontos por ilha</span></div>
+                        <div><strong>16</strong><span>linhas</span></div>
+                    </div>
+                    <div class="summary-item">
+                        <div><strong>Tabela 2</strong><span>Riqueza taxonômica por grupo</span></div>
+                        <div><strong>111</strong><span>táxons</span></div>
+                    </div>
+                    <div class="summary-item">
+                        <div><strong>Tabela 3</strong><span>Novas ocorrências e distribuição prévia</span></div>
+                        <div><strong>57</strong><span>novos registros</span></div>
+                    </div>
+                </div>
+                <div class="badge-row">
+                    <div class="badge"><strong>8</strong> ilhas/unidades amostradas</div>
+                    <div class="badge"><strong>26</strong> mergulhos</div>
+                    <div class="badge"><strong>54</strong> famílias</div>
+                    <div class="badge"><strong>53%</strong> de novos registros</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="kpis">
+        <div class="metric"><span class="value" id="kpiIlhas">0</span><span class="label">ilhas/unidades amostradas</span></div>
+        <div class="metric"><span class="value" id="kpiPontos">0</span><span class="label">pontos amostrados</span></div>
+        <div class="metric"><span class="value" id="kpiMergulhos">0</span><span class="label">mergulhos totais</span></div>
+        <div class="metric"><span class="value" id="kpiTaxa">0</span><span class="label">táxons registrados</span></div>
+        <div class="metric"><span class="value" id="kpiFamilias">0</span><span class="label">famílias citadas</span></div>
+        <div class="metric"><span class="value" id="kpiNovos">0</span><span class="label">novos registros</span></div>
+        <div class="metric"><span class="value" id="kpiPercentual">0%</span><span class="label">participação de novos registros</span></div>
+        <div class="metric"><span class="value" id="kpiFilos">0</span><span class="label">filos principais</span></div>
+    </section>
+
+    <section class="content">
+        <article class="panel">
+            <h2>Esforço amostral por ilha</h2>
+            <p class="meta">Tabela 1 consolidada: número de pontos e de mergulhos por ilha/unidade amostrada.</p>
+            <canvas id="chartEsforco"></canvas>
+        </article>
+
+        <article class="panel">
+            <h2>Composição taxonômica por filo</h2>
+            <p class="meta">Tabela 2: riqueza total por filo, fechando os 111 táxons do levantamento.</p>
+            <canvas id="chartFilos"></canvas>
+        </article>
+
+        <article class="panel">
+            <h2>Novos registros por grupo</h2>
+            <p class="meta">Tabela 3: agrupamento das novas ocorrências entre os principais grupos citados no artigo.</p>
+            <canvas id="chartNovos"></canvas>
+        </article>
+
+        <article class="panel">
+            <h2>Registros totais por ilha</h2>
+            <p class="meta">Total de ocorrências apresentadas na Tabela 2 para cada unidade costeira.</p>
+            <canvas id="chartIlhas"></canvas>
+        </article>
+
+        <article class="panel full">
+            <h2>Distribuição temporal do esforço</h2>
+            <p class="meta">Mergulhos agregados por mês a partir das datas registradas na Tabela 1.</p>
+            <canvas id="chartMeses"></canvas>
+        </article>
+
+        <article class="table-card full" id="table1Section">
+            <h2>Tabela 1 consolidada</h2>
+            <p class="meta">Linhas extraídas do artigo, com a relação entre ilha, ponto, número de mergulhos e data.</p>
+            <div class="table-tools">
+                <input id="searchTable1" type="search" placeholder="Filtrar por ilha, ponto ou data...">
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ilha/unidade</th>
+                            <th>Ponto amostrado</th>
+                            <th>Mergulhos</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table1Body"></tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="table-card full" id="sinteseSection">
+            <h2>Síntese da Tabela 2 e Tabela 3</h2>
+            <p class="meta">Resumo operacional para leitura rápida do artigo, destacando riqueza por filo e os grupos com novas ocorrências.</p>
+            <div class="small-grid">
+                <div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Filo</th>
+                                    <th>Táxons</th>
+                                    <th>Novos registros</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablePhyla"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Grupo</th>
+                                    <th>Novos registros</th>
+                                    <th>Distribuição prévia</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableNovos"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <div class="footer">
+        Dashboard novo do artigo, separado do projeto de fitobentos. Fonte: Tabelas 1, 2 e 3 extraídas do PDF do artigo em português e consolidadas localmente.
+    </div>
+</div>
+
+<script>
+const table1Rows = [
+    { ilha: 'Arq. das Graças', ponto: 'Ilha da Paz', mergulhos: 2, data: '02/04/2008' },
+    { ilha: 'Arq. Tamboretes', ponto: 'Entre ilhas', mergulhos: 1, data: '03/04/2008' },
+    { ilha: 'Arq. Tamboretes', ponto: 'Costão Sul', mergulhos: 1, data: '03/04/2008' },
+    { ilha: 'Ilha das Galés', ponto: 'Naufrágio da Lili', mergulhos: 2, data: '07/03/2008' },
+    { ilha: 'Ilha das Galés', ponto: 'Saco do Brás', mergulhos: 2, data: '08/03/2008' },
+    { ilha: 'Ilha Deserta', ponto: 'Ponta Norte', mergulhos: 2, data: '05/04/2008' },
+    { ilha: 'Ilha do Arvoredo', ponto: 'Saco d’Água', mergulhos: 2, data: '19/04/2008' },
+    { ilha: 'Ilha do Arvoredo', ponto: 'Saco do Capim', mergulhos: 2, data: '02/04/2008' },
+    { ilha: 'Ilha do Arvoredo', ponto: 'Saco do Capim', mergulhos: 1, data: '19/04/2008' },
+    { ilha: 'Ilha do Campeche', ponto: 'Porção Norte', mergulhos: 2, data: '22/01/2008' },
+    { ilha: 'Ilha do Campeche', ponto: 'Porção Sul', mergulhos: 2, data: '14/01/2008' },
+    { ilha: 'Ilha do Campeche', ponto: 'Porção Sul', mergulhos: 1, data: '16/04/2008' },
+    { ilha: 'Ilhas Três Irmãs', ponto: 'Irmã do Meio', mergulhos: 1, data: '17/04/2008' },
+    { ilha: 'Arq. Moleques do Sul', ponto: 'Costão Sul', mergulhos: 2, data: '06/01/2008' },
+    { ilha: 'Arq. Moleques do Sul', ponto: 'Parcel', mergulhos: 2, data: '08/01/2008' },
+    { ilha: 'Arq. Moleques do Sul', ponto: 'Parcel', mergulhos: 1, data: '17/04/2008' }
+];
+
+const phylumSummary = [
+    { filo: 'Porifera', taxa: 18, novos: 6 },
+    { filo: 'Cnidaria', taxa: 49, novos: 36 },
+    { filo: 'Bryozoa', taxa: 11, novos: 10 },
+    { filo: 'Entoprocta', taxa: 1, novos: 0 },
+    { filo: 'Chordata', taxa: 32, novos: 5 }
+];
+
+const noveltySummary = [
+    { grupo: 'Hydrozoa + Anthozoa', novos: 36, distribuicao: 'SC, PE, BA, RJ, SP e Atlântico Sul' },
+    { grupo: 'Bryozoa', novos: 10, distribuicao: 'principalmente SP, RJ e costa sul' },
+    { grupo: 'Porifera', novos: 6, distribuicao: 'Região Sul e litoral sudeste' },
+    { grupo: 'Ascidiacea', novos: 5, distribuicao: 'SC, RJ-PR e litoral adjacente' }
+];
+
+const islandEffort = [
+    { ilha: 'Arq. das Graças', pontos: 1, mergulhos: 2, taxaTotal: 24 },
+    { ilha: 'Arq. Tamboretes', pontos: 2, mergulhos: 2, taxaTotal: 21 },
+    { ilha: 'Ilha das Galés', pontos: 2, mergulhos: 4, taxaTotal: 26 },
+    { ilha: 'Ilha Deserta', pontos: 1, mergulhos: 2, taxaTotal: 25 },
+    { ilha: 'Ilha do Arvoredo', pontos: 2, mergulhos: 5, taxaTotal: 42 },
+    { ilha: 'Ilha do Campeche', pontos: 2, mergulhos: 5, taxaTotal: 36 },
+    { ilha: 'Ilhas Três Irmãs', pontos: 1, mergulhos: 1, taxaTotal: 18 },
+    { ilha: 'Arq. Moleques do Sul', pontos: 2, mergulhos: 5, taxaTotal: 57 }
+];
+
+const monthEffort = [
+    { mes: 'Janeiro', mergulhos: 8 },
+    { mes: 'Março', mergulhos: 4 },
+    { mes: 'Abril', mergulhos: 14 }
+];
+
+const charts = {};
+
+function sum(values) {
+    return values.reduce((acc, value) => acc + value, 0);
+}
+
+function pct(value, total) {
+    return total ? ((value / total) * 100).toFixed(0) : '0';
+}
+
+function renderKPIs() {
+    const islands = islandEffort.length;
+    const points = sum(islandEffort.map((item) => item.pontos));
+    const dives = sum(islandEffort.map((item) => item.mergulhos));
+    const taxa = 111;
+    const families = 54;
+    const newRecords = 57;
+    const newRecordsShare = 53;
+    const phyla = phylumSummary.length;
+
+    document.getElementById('kpiIlhas').textContent = islands;
+    document.getElementById('kpiPontos').textContent = points;
+    document.getElementById('kpiMergulhos').textContent = dives;
+    document.getElementById('kpiTaxa').textContent = taxa;
+    document.getElementById('kpiFamilias').textContent = families;
+    document.getElementById('kpiNovos').textContent = newRecords;
+    document.getElementById('kpiPercentual').textContent = newRecordsShare + '%';
+    document.getElementById('kpiFilos').textContent = phyla;
+}
+
+function commonOptions(extra = {}) {
+    const grid = '#d7e0ea';
+    const tick = '#30445d';
+    const label = '#203246';
+    return {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: {
+                labels: { color: label, boxWidth: 14 }
+            },
+            tooltip: {
+                backgroundColor: 'rgba(9, 18, 31, 0.95)',
+                titleColor: '#fff',
+                bodyColor: '#f8fbff'
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: tick },
+                grid: { color: grid }
+            },
+            y: {
+                beginAtZero: true,
+                ticks: { color: tick },
+                grid: { color: grid }
+            }
+        },
+        ...extra
+    };
+}
+
+function destroyChart(key) {
+    if (charts[key]) {
+        charts[key].destroy();
+        charts[key] = null;
+    }
+}
+
+function renderEsforcoChart() {
+    destroyChart('esforco');
+    charts.esforco = new Chart(document.getElementById('chartEsforco'), {
+        type: 'bar',
+        data: {
+            labels: islandEffort.map((item) => item.ilha),
+            datasets: [
+                {
+                    label: 'Pontos amostrados',
+                    data: islandEffort.map((item) => item.pontos),
+                    backgroundColor: 'rgba(13, 110, 253, 0.85)',
+                    borderRadius: 8,
+                    borderSkipped: false
+                },
+                {
+                    label: 'Mergulhos',
+                    data: islandEffort.map((item) => item.mergulhos),
+                    backgroundColor: 'rgba(31, 138, 112, 0.82)',
+                    borderRadius: 8,
+                    borderSkipped: false
+                }
+            ]
+        },
+        options: commonOptions({
+            indexAxis: 'y',
+            scales: {
+                x: { beginAtZero: true, ticks: { color: '#30445d' }, grid: { color: '#d7e0ea' } },
+                y: { ticks: { color: '#30445d' }, grid: { display: false } }
+            }
+        })
+    });
+}
+
+function renderFilosChart() {
+    destroyChart('filos');
+    charts.filos = new Chart(document.getElementById('chartFilos'), {
+        type: 'doughnut',
+        data: {
+            labels: phylumSummary.map((item) => item.filo),
+            datasets: [{
+                data: phylumSummary.map((item) => item.taxa),
+                backgroundColor: ['#0d6efd', '#1f8a70', '#c98b21', '#b23a48', '#6a4c93'],
+                borderColor: '#fff',
+                borderWidth: 3,
+                hoverOffset: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '58%',
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#203246', boxWidth: 14 } },
+                tooltip: { backgroundColor: 'rgba(9, 18, 31, 0.95)' }
+            }
+        }
+    });
+}
+
+function renderNovosChart() {
+    destroyChart('novos');
+    charts.novos = new Chart(document.getElementById('chartNovos'), {
+        type: 'bar',
+        data: {
+            labels: noveltySummary.map((item) => item.grupo),
+            datasets: [{
+                label: 'Novos registros',
+                data: noveltySummary.map((item) => item.novos),
+                backgroundColor: ['#0d6efd', '#1f8a70', '#c98b21', '#b23a48'],
+                borderRadius: 10,
+                borderSkipped: false
+            }]
+        },
+        options: commonOptions({
+            indexAxis: 'y',
+            scales: {
+                x: { beginAtZero: true, ticks: { color: '#30445d' }, grid: { color: '#d7e0ea' } },
+                y: { ticks: { color: '#30445d' }, grid: { display: false } }
+            }
+        })
+    });
+}
+
+function renderIlhasChart() {
+    destroyChart('ilhas');
+    charts.ilhas = new Chart(document.getElementById('chartIlhas'), {
+        type: 'bar',
+        data: {
+            labels: islandEffort.map((item) => item.ilha),
+            datasets: [{
+                label: 'Total de táxons por ilha',
+                data: islandEffort.map((item) => item.taxaTotal),
+                backgroundColor: 'rgba(106, 76, 147, 0.85)',
+                borderRadius: 10,
+                borderSkipped: false
+            }]
+        },
+        options: commonOptions({
+            scales: {
+                x: { ticks: { color: '#30445d' }, grid: { color: '#d7e0ea' } },
+                y: { beginAtZero: true, ticks: { color: '#30445d' }, grid: { color: '#d7e0ea' } }
+            }
+        })
+    });
+}
+
+function renderMesesChart() {
+    destroyChart('meses');
+    charts.meses = new Chart(document.getElementById('chartMeses'), {
+        type: 'line',
+        data: {
+            labels: monthEffort.map((item) => item.mes),
+            datasets: [{
+                label: 'Mergulhos por mês',
+                data: monthEffort.map((item) => item.mergulhos),
+                borderColor: '#0d6efd',
+                backgroundColor: 'rgba(13, 110, 253, 0.12)',
+                fill: true,
+                tension: 0.28,
+                pointRadius: 5,
+                pointHoverRadius: 7,
+                pointBackgroundColor: '#1f8a70'
+            }]
+        },
+        options: commonOptions({
+            scales: {
+                x: { ticks: { color: '#30445d' }, grid: { color: '#d7e0ea' } },
+                y: { beginAtZero: true, ticks: { color: '#30445d' }, grid: { color: '#d7e0ea' } }
+            }
+        })
+    });
+}
+
+function renderTable1(rows) {
+    const tbody = document.getElementById('table1Body');
+    tbody.innerHTML = rows.map((row) => `
+        <tr>
+            <td>${row.ilha}</td>
+            <td>${row.ponto}</td>
+            <td>${row.mergulhos}</td>
+            <td>${row.data}</td>
+        </tr>
+    `).join('');
+}
+
+function renderTaxaTables() {
+    const phylumBody = document.getElementById('tablePhyla');
+    phylumBody.innerHTML = phylumSummary.map((item) => `
+        <tr>
+            <td>${item.filo}</td>
+            <td>${item.taxa}</td>
+            <td>${item.novos}</td>
+        </tr>
+    `).join('');
+
+    const novosBody = document.getElementById('tableNovos');
+    novosBody.innerHTML = noveltySummary.map((item) => `
+        <tr>
+            <td>${item.grupo}</td>
+            <td>${item.novos}</td>
+            <td>${item.distribuicao}</td>
+        </tr>
+    `).join('');
+}
+
+function bindSearch() {
+    const input = document.getElementById('searchTable1');
+    input.addEventListener('input', () => {
+        const term = input.value.trim().toLowerCase();
+        const filtered = table1Rows.filter((row) => {
+            const haystack = `${row.ilha} ${row.ponto} ${row.data} ${row.mergulhos}`.toLowerCase();
+            return haystack.includes(term);
+        });
+        renderTable1(filtered);
+    });
+}
+
+function init() {
+    renderKPIs();
+    renderEsforcoChart();
+    renderFilosChart();
+    renderNovosChart();
+    renderIlhasChart();
+    renderMesesChart();
+    renderTable1(table1Rows);
+    renderTaxaTables();
+    bindSearch();
+}
+
+init();
+</script>
+</body>
+</html>
