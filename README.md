@@ -16,7 +16,7 @@ Portal estatico para consulta, visualizacao e apresentacao dos dados do projeto 
 
 ## Artigo
 
-- `assets/articles/composicao_estrutura_espacial_comunidade_macrofitobentica_baias_ilha_sc.pdf`
+- `assets/articles/biodiversidade_estrutura_espacial_conectividade_comunidades_benticas_ilhas_costeiras_sc.pdf`
 
 ## Dados
 
